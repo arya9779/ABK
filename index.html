@@ -4,33 +4,75 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="ABK (Art, Brains, and Knowledge) is a premium Creative Marketing and Design Agency in Maryland. We build impactful brand stories and fuel digital growth through creative and strategic excellence.">
-  <title>ABK | Creative Marketing & Design Agency in Maryland</title>
+  <title>ABK Digital | Creative Marketing & Design Agency in Maryland</title>
   
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://abkdigital.com/">
+  <meta property="og:title" content="ABK Digital | Creative Marketing & Design Agency in Maryland">
+  <meta property="og:description" content="Art, Brains, and Knowledge: Blending creative excellence with strategic, data-driven intelligence to accelerate your brand's digital growth.">
+  <meta property="og:image" content="https://abkdigital.com/assets/img/logo.png">
+
+  <!-- Twitter -->
+  <meta property="twitter:card" content="summary_large_image">
+  <meta property="twitter:url" content="https://abkdigital.com/">
+  <meta property="twitter:title" content="ABK Digital | Creative Marketing & Design Agency">
+  <meta property="twitter:description" content="Art, Brains, and Knowledge: Blending creative excellence with strategic, data-driven intelligence to accelerate your brand's digital growth.">
+  <meta property="twitter:image" content="https://abkdigital.com/assets/img/logo.png">
+
   <!-- CSS Stylesheets -->
-  <link rel="stylesheet" href="css/variables.css">
-  <link rel="stylesheet" href="css/main.css">
-  <link rel="stylesheet" href="css/components.css">
-  
-  <!-- FontAwesome for Icons -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/variables.css?v=1.0.1">
+  <link rel="stylesheet" href="css/main.css?v=1.0.1">
+  <link rel="stylesheet" href="css/components.css?v=1.0.1">
+
+  <!-- JSON-LD Structured Data for Organization -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "ABK Digital",
+    "alternateName": "Art, Brains, and Knowledge",
+    "url": "https://abkdigital.com/",
+    "logo": "https://abkdigital.com/assets/img/logo.png",
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "telephone": "+1-980-347-3323",
+      "contactType": "customer support",
+      "email": "connect@abkdigital.com"
+    },
+    "sameAs": [
+      "https://www.facebook.com/abkdigital.agency",
+      "https://x.com/abkdigital",
+      "https://www.linkedin.com/company/abkdigital/",
+      "https://www.instagram.com/abkdigital/",
+      "https://www.tiktok.com/@abk_digital"
+    ]
+  }
+  </script>
 </head>
 <body>
 
   <!-- Navigation Header -->
   <header class="site-header">
     <div class="container nav-container">
-      <a href="#" class="logo-link" aria-label="ABK Homepage">
-        <img src="assets/img/logo.png" alt="ABK Digital Logo" class="logo-image">
+      <a href="index.html" class="logo-link" aria-label="ABK Homepage">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 48" fill="none" class="logo-svg" style="height: 40px; display: block;">
+          <circle cx="24" cy="24" r="14" stroke="var(--color-accent)" stroke-width="3" />
+          <circle cx="34" cy="24" r="9" stroke="var(--color-highlight)" stroke-width="2" />
+          <text x="54" y="32" font-family="'Sora', sans-serif" font-weight="800" font-size="24" fill="var(--color-text)" letter-spacing="-0.03em">abk</text>
+          <text x="100" y="32" font-family="'Sora', sans-serif" font-weight="400" font-size="11" fill="var(--color-accent)" letter-spacing="0.1em">DIGITAL</text>
+        </svg>
       </a>
       
       <nav aria-label="Main Navigation">
         <ul class="nav-menu">
-          <li><a href="#" class="nav-link">Home</a></li>
-          <li><a href="#aboutus" class="nav-link">About Us</a></li>
-          <li><a href="#services" class="nav-link">Services</a></li>
-          <li><a href="#portfolio" class="nav-link">Portfolio</a></li>
-          <li><a href="#blog" class="nav-link">Blog</a></li>
-          <li><a href="#contact-now" class="nav-link">Contact</a></li>
+          <li><a href="index.html" class="nav-link active">Home</a></li>
+          <li><a href="about.html" class="nav-link">About Us</a></li>
+          <li><a href="services.html" class="nav-link">Services</a></li>
+          <li><a href="portfolio.html" class="nav-link">Portfolio</a></li>
+          <li><a href="blog.html" class="nav-link">Blog</a></li>
+          <li><a href="golden-ratio.html" class="nav-link">Golden Ratio</a></li>
+          <li><a href="contact.html" class="nav-link">Contact</a></li>
         </ul>
       </nav>
       
@@ -43,30 +85,27 @@
   </header>
 
   <main>
-    <!-- Hero Section -->
+    <!-- Centered Hero Section with Dynamic Background Canvas -->
     <section class="hero-section">
-      <div class="container hero-grid">
-        <div class="hero-content reveal active">
-          <h1 class="hero-title">
-            Building <br><span class="accent-text">Impactful Stories</span><br> Through Creative Excellence
-          </h1>
-          <p class="hero-desc">
-            Art, Brains, and Knowledge: Blending creative excellence with strategic, data-driven intelligence to accelerate your brand's digital growth.
-          </p>
-          <div class="hero-actions">
-            <a href="#contact-now" class="btn btn-primary">Get in Touch</a>
-            <a href="#services" class="btn btn-secondary">Explore Services</a>
-          </div>
-        </div>
-        <div class="hero-media reveal active">
-          <!-- Premium abstract animated glowing blob -->
-          <div class="hero-glow-element"></div>
+      <!-- Animated mathematical particles canvas background -->
+      <canvas id="heroCanvas"></canvas>
+      
+      <div class="container hero-centered-content reveal active">
+        <h1 class="hero-title">
+          Building <span class="accent-text">Impactful Stories</span> Through Creative Excellence
+        </h1>
+        <p class="hero-desc">
+          Art, Brains, and Knowledge: Blending creative excellence with strategic, data-driven intelligence to accelerate your brand's digital growth.
+        </p>
+        <div class="hero-actions">
+          <a href="contact.html" class="btn btn-primary">Get in Touch</a>
+          <a href="services.html" class="btn btn-secondary">Explore Services</a>
         </div>
       </div>
     </section>
 
-    <!-- About Section -->
-    <section id="aboutus" class="section">
+    <!-- About Section Snippet -->
+    <section class="section">
       <div class="container reveal">
         <div class="section-title-wrapper">
           <span class="section-label">Who We Are</span>
@@ -74,33 +113,34 @@
             Technically, we are a creative agency. But in reality, we are a bunch of creative nerds who put their Art, Brains, and Knowledge together.
           </h2>
         </div>
-        <div style="max-width: 75ch;">
+        <div style="max-width: 75ch; margin-bottom: var(--space-lg);">
           <p style="font-size: 1.2rem; color: var(--color-text-muted); margin-bottom: var(--space-md);">
             We blend creativity with strategy, inspiration with intelligence, and excellence with expertise to fuel your digital growth. By joining forces, we build products that resonate and scale.
           </p>
         </div>
+        <a href="about.html" class="btn btn-secondary">Read Our Full Story</a>
       </div>
     </section>
 
-    <!-- Services Section (Asymmetric List Layout instead of boring grid cards) -->
-    <section id="services" class="section">
+    <!-- Services Snippet (Asymmetric List Layout) -->
+    <section class="section">
       <div class="container reveal">
         <div class="section-title-wrapper">
           <span class="section-label">Our Solutions</span>
           <h2 class="section-title">Tailored services designed to scale your brand to new heights</h2>
         </div>
         
-        <div class="services-list">
+        <div class="services-list" style="margin-bottom: var(--space-lg);">
           <!-- Service 01 -->
           <div class="service-item">
             <div class="service-num">01</div>
             <div class="service-title">Marketing Solutions</div>
             <div class="service-desc">
-              Get your business growing with our tailored marketing solutions. Our full-scale digital marketing includes Content Marketing, Social Media Marketing, Search Engine Optimization (SEO), and Paid Marketing services.
+              Get your business growing with our tailored marketing solutions. Our full-scale digital marketing includes Content Marketing, Social Media Marketing, SEO, and Paid Marketing.
             </div>
             <div>
-              <a href="#contact-now" class="service-link">
-                Discuss <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+              <a href="services.html" class="service-link">
+                Learn More <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
               </a>
             </div>
           </div>
@@ -110,102 +150,21 @@
             <div class="service-num">02</div>
             <div class="service-title">Creative Solutions</div>
             <div class="service-desc">
-              See your brand through our creative lenses. Through our creative lens of Graphic Designing, Animated Video Production, and Content Creation services, showcase your unique brand story to your audience.
+              See your brand through our creative lenses. Through our creative lens of Graphic Designing, Animated Video Production, and Content Creation services, showcase your unique brand story.
             </div>
             <div>
-              <a href="#contact-now" class="service-link">
-                Discuss <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-              </a>
-            </div>
-          </div>
-
-          <!-- Service 03 -->
-          <div class="service-item">
-            <div class="service-num">03</div>
-            <div class="service-title">Strategic Solutions</div>
-            <div class="service-desc">
-              Overcome marketing complexities through our analytical compass. We create value-driven Digital Strategy and Branding Strategies for your business to enhance your digital presence and accelerate your business growth.
-            </div>
-            <div>
-              <a href="#contact-now" class="service-link">
-                Discuss <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+              <a href="services.html" class="service-link">
+                Learn More <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
               </a>
             </div>
           </div>
         </div>
-      </div>
-    </section>
-
-    <!-- Portfolio Section -->
-    <section id="portfolio" class="section">
-      <div class="container reveal">
-        <div class="section-title-wrapper">
-          <span class="section-label">Featured Works</span>
-          <h2 class="section-title">Bringing concepts to life with digital craftsmanship</h2>
-        </div>
-        
-        <div class="portfolio-grid">
-          <!-- Card 1 -->
-          <a href="https://akkomplish.com/" target="_blank" class="portfolio-card" aria-label="View Digital Transformation Project">
-            <div class="portfolio-img-wrapper">
-              <img src="assets/img/portfolio-bc.png" alt="Digital Transformation interface mockup" class="portfolio-img">
-              <div class="portfolio-overlay">
-                <span class="portfolio-tag">Enterprise Integration</span>
-                <h3 class="portfolio-title">Digital Transformation</h3>
-                <span class="portfolio-btn">
-                  Visit Site <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                </span>
-              </div>
-            </div>
-          </a>
-
-          <!-- Card 2 -->
-          <a href="https://zontes-sanangel.com/" target="_blank" class="portfolio-card" aria-label="View Automobile Project">
-            <div class="portfolio-img-wrapper">
-              <img src="assets/img/portfolio-zontes.png" alt="Zontes Automobile website screenshot" class="portfolio-img">
-              <div class="portfolio-overlay">
-                <span class="portfolio-tag">Automobile</span>
-                <h3 class="portfolio-title">Automobile</h3>
-                <span class="portfolio-btn">
-                  Visit Site <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                </span>
-              </div>
-            </div>
-          </a>
-
-          <!-- Card 3 -->
-          <a href="https://akkomplish.com/dnm/" target="_blank" class="portfolio-card" aria-label="View Travel Community Project">
-            <div class="portfolio-img-wrapper">
-              <img src="assets/img/portfolio-nomad.png" alt="Digital Nomad Community website design" class="portfolio-img">
-              <div class="portfolio-overlay">
-                <span class="portfolio-tag">Travel Community</span>
-                <h3 class="portfolio-title">Travel Community</h3>
-                <span class="portfolio-btn">
-                  Visit Site <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                </span>
-              </div>
-            </div>
-          </a>
-
-          <!-- Card 4 -->
-          <a href="https://aaoloyals.com/" target="_blank" class="portfolio-card" aria-label="View Warehouse Management Project">
-            <div class="portfolio-img-wrapper">
-              <img src="assets/img/portfolio-aao.png" alt="Aao Loyals Warehouse management interface" class="portfolio-img">
-              <div class="portfolio-overlay">
-                <span class="portfolio-tag">Logistics & Systems</span>
-                <h3 class="portfolio-title">Warehouse Management</h3>
-                <span class="portfolio-btn">
-                  Visit Site <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                </span>
-              </div>
-            </div>
-          </a>
-        </div>
+        <a href="services.html" class="btn btn-secondary">Browse All Services</a>
       </div>
     </section>
 
     <!-- Testimonials Section -->
-    <section id="testimonials" class="section">
+    <section class="section">
       <div class="container reveal">
         <div class="section-title-wrapper" style="text-align: center;">
           <span class="section-label">Testimonials</span>
@@ -252,154 +211,6 @@
         </div>
       </div>
     </section>
-
-    <!-- Blog Section -->
-    <section id="blog" class="section">
-      <div class="container reveal">
-        <div class="section-title-wrapper">
-          <span class="section-label">Our Blog</span>
-          <h2 class="section-title">Fresh insights from our digital innovators</h2>
-        </div>
-
-        <div class="blog-grid">
-          <!-- Article 1 -->
-          <article class="blog-card">
-            <div class="blog-img-box">
-              <img src="assets/img/blog-wordpress.jpg" alt="WordPress Dashboard visual mockup">
-            </div>
-            <div class="blog-content">
-              <span class="blog-tag">Web Development</span>
-              <h4>Blogging with WordPress: Why It Is Still Worthy in 2025</h4>
-              <p>
-                As much as blogging has changed along with the years, WordPress stays consistent for content creators, businesses, and hobbyists alike. In 2025, WordPress continues to surge in growth by adapting to new trends and technologies.
-              </p>
-              <div class="blog-meta-row">
-                <span>By Shivangi Shah</span>
-                <time datetime="2025-01-01">1 year ago</time>
-              </div>
-            </div>
-          </article>
-
-          <!-- Article 2 -->
-          <article class="blog-card">
-            <div class="blog-img-box">
-              <img src="assets/img/blog-wix.jpg" alt="Wix vs WordPress illustration banner">
-            </div>
-            <div class="blog-content">
-              <span class="blog-tag">Web Development</span>
-              <h4>Wix or WordPress: Which one is better?</h4>
-              <p>
-                In today’s techno-savvy world, can you imagine a business without a website? New businesses generally hesitate in taking up the call as they decide between Wix's visual editor or WordPress's custom ecosystem.
-              </p>
-              <div class="blog-meta-row">
-                <span>By Shivangi Shah</span>
-                <time datetime="2024-12-16">1 year ago</time>
-              </div>
-            </div>
-          </article>
-
-          <!-- Article 3 -->
-          <article class="blog-card">
-            <div class="blog-img-box">
-              <img src="assets/img/blog-translation.webp" alt="Global translation flag mapping mockup">
-            </div>
-            <div class="blog-content">
-              <span class="blog-tag">Web Development</span>
-              <h4>Website Translation in WordPress: A Complete Guide</h4>
-              <p>
-                Over 43% of all websites over the internet are powered by WordPress, and many of these websites serve non-English speaking users. Translating your WordPress site opens up massive global scaling.
-              </p>
-              <div class="blog-meta-row">
-                <span>By Shivangi Shah</span>
-                <time datetime="2024-07-25">2 years ago</time>
-              </div>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Contact & Lead Form Section -->
-    <section id="contact-now" class="section">
-      <div class="container reveal">
-        <div class="contact-grid">
-          
-          <div class="contact-info-block">
-            <div>
-              <span class="section-label">Connect</span>
-              <h2 class="section-title" style="margin-bottom: var(--space-md);">Let's make things happen</h2>
-              <p style="color: var(--color-text-muted); max-width: 45ch; margin-bottom: var(--space-lg);">
-                Contact us today to learn more about how our digital marketing and creative services can help your business grow and succeed online.
-              </p>
-            </div>
-            
-            <div class="contact-details-list">
-              <!-- Item 1 -->
-              <div class="contact-detail-item">
-                <div class="contact-detail-icon">
-                  <i class="fa-solid fa-envelope"></i>
-                </div>
-                <div class="contact-detail-text">
-                  <h5>Email Us</h5>
-                  <p><a href="mailto:connect@abkdigital.com">connect@abkdigital.com</a></p>
-                </div>
-              </div>
-              <!-- Item 2 -->
-              <div class="contact-detail-item">
-                <div class="contact-detail-icon">
-                  <i class="fa-solid fa-phone"></i>
-                </div>
-                <div class="contact-detail-text">
-                  <h5>Call Us</h5>
-                  <p><a href="tel:+19803473323">+1 980 347 3323</a></p>
-                </div>
-              </div>
-            </div>
-
-            <div class="contact-visual-box">
-              <img src="assets/img/connect-graphic.png" alt="Creative connectivity illustration">
-            </div>
-          </div>
-
-          <!-- Lead Form -->
-          <div class="contact-form-card">
-            <h3 class="contact-form-title">Send Us a Message</h3>
-            
-            <form id="abkForm" novalidate>
-              <div class="form-group">
-                <input type="text" id="formName" class="form-input" placeholder="Your Name *" required>
-              </div>
-              
-              <div class="form-group">
-                <input type="email" id="formEmail" class="form-input" placeholder="Your Email *" required>
-              </div>
-              
-              <div class="form-group tel-group">
-                <select id="formCountryCode" class="tel-code-select" aria-label="Country Phone Code">
-                  <option value="+1" selected>🇺🇸 +1 (US)</option>
-                  <option value="+44">🇬🇧 +44 (UK)</option>
-                  <option value="+91">🇮🇳 +91 (IN)</option>
-                  <option value="+65">🇸🇬 +65 (SG)</option>
-                  <option value="+61">🇦🇺 +61 (AU)</option>
-                </select>
-                <input type="tel" id="formPhone" class="form-input" placeholder="Phone Number">
-              </div>
-              
-              <div class="form-group">
-                <textarea id="formMessage" class="form-input" placeholder="Message / Project Details *" rows="4" required></textarea>
-              </div>
-              
-              <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center; margin-top: var(--space-xs);">
-                Send Message <i class="fa-solid fa-paper-plane"></i>
-              </button>
-
-              <div class="form-feedback"></div>
-            </form>
-          </div>
-
-        </div>
-      </div>
-    </section>
   </main>
 
   <!-- Footer -->
@@ -410,32 +221,42 @@
           <h3>ABK</h3>
           <p>We combine Art, Brains, and Knowledge to craft digital campaigns and systems that scale companies.</p>
           <div class="footer-socials">
-            <a href="https://www.facebook.com/abkdigital.agency" target="_blank" class="social-circle" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
-            <a href="https://x.com/abkdigital" target="_blank" class="social-circle" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
-            <a href="https://www.linkedin.com/company/abkdigital/" target="_blank" class="social-circle" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
-            <a href="https://www.instagram.com/abkdigital/" target="_blank" class="social-circle" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
-            <a href="https://www.tiktok.com/@abk_digital" target="_blank" class="social-circle" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+            <a href="https://www.facebook.com/abkdigital.agency" target="_blank" class="social-circle" aria-label="Facebook">
+              <svg class="icon-svg" viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c4.56-.93 8-4.96 8-9.75z"/></svg>
+            </a>
+            <a href="https://x.com/abkdigital" target="_blank" class="social-circle" aria-label="Twitter">
+              <svg class="icon-svg" viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a href="https://www.linkedin.com/company/abkdigital/" target="_blank" class="social-circle" aria-label="LinkedIn">
+              <svg class="icon-svg" viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+            </a>
+            <a href="https://www.instagram.com/abkdigital/" target="_blank" class="social-circle" aria-label="Instagram">
+              <svg class="icon-svg" viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.051.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
+            </a>
+            <a href="https://www.tiktok.com/@abk_digital" target="_blank" class="social-circle" aria-label="TikTok">
+              <svg class="icon-svg" viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12.525.229c1.677-.025 3.348-.008 5.023-.01 0 1.53.518 2.87 1.625 3.86 1.135.918 2.5 1.332 3.916 1.4v4.463c-1.393-.115-2.735-.615-3.842-1.5-.788-.63-1.425-1.43-1.89-2.336-.04 1.83-.02 3.665-.025 5.495 0 .914-.14 1.815-.425 2.673-.67 2.025-2.186 3.69-4.226 4.39-1.32.455-2.748.51-4.103.153-2.025-.532-3.723-1.92-4.57-3.793-.564-1.25-.717-2.645-.44-3.993.435-2.133 1.93-3.955 3.978-4.73 1.053-.4 2.18-.517 3.29-.333v4.398c-.53-.16-1.1-.194-1.638-.073-.787.175-1.503.682-1.884 1.402-.455.856-.475 1.925-.015 2.783.435.812 1.25 1.396 2.164 1.543.805.13 1.66-.018 2.334-.492.745-.522 1.183-1.378 1.203-2.288.04-2.852.02-5.706.02-8.559z"/></svg>
+            </a>
           </div>
         </div>
         
         <div class="footer-col">
           <h4>Navigation</h4>
           <ul class="footer-links">
-            <li><a href="#">Home</a></li>
-            <li><a href="#aboutus">About Us</a></li>
-            <li><a href="#services">Services</a></li>
-            <li><a href="#portfolio">Portfolio</a></li>
-            <li><a href="#blog">Blog</a></li>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="portfolio.html">Portfolio</a></li>
+            <li><a href="blog.html">Blog</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
           <h4>Services</h4>
           <ul class="footer-links">
-            <li><a href="#services">Marketing Solutions</a></li>
-            <li><a href="#services">Creative Solutions</a></li>
-            <li><a href="#services">Strategic Solutions</a></li>
-            <li><a href="#contact-now">Request Proposal</a></li>
+            <li><a href="services.html">Marketing Solutions</a></li>
+            <li><a href="services.html">Creative Solutions</a></li>
+            <li><a href="services.html">Strategic Solutions</a></li>
+            <li><a href="contact.html">Request Proposal</a></li>
           </ul>
         </div>
 
@@ -457,6 +278,6 @@
   </footer>
 
   <!-- Main JavaScript Logic -->
-  <script src="js/main.js"></script>
+  <script src="js/main.js?v=1.0.1"></script>
 </body>
 </html>

@@ -1,10 +1,10 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600&family=Sora:wght@400;600;700;800&display=swap');
 
 :root {
-  /* OKLCH Color Palette */
+  /* OKLCH Color Palette - Tinted Neutrals and Committed Accents */
   --color-bg: oklch(14% 0.01 25);            /* Deep slate black background */
   --color-card: oklch(18% 0.015 25);         /* Accent dark for elements & cards */
-  --color-card-hover: oklch(21% 0.02 25);   /* Hover state card background */
+  --color-card-hover: oklch(21% 0.02 25);    /* Hover state card background */
   --color-text: oklch(95% 0.01 25);          /* Off-white primary text */
   --color-text-muted: oklch(70% 0.01 25);    /* Slate grey secondary text */
   --color-accent: oklch(62% 0.25 25);        /* High-end branding red */
@@ -14,9 +14,20 @@
   --color-border-hover: oklch(34% 0.02 25);  /* Hover state border */
   --color-focus: oklch(75% 0.15 45);         /* Accessibility focus border */
   
-  /* Typography */
-  --font-display: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  /* Background Mathematical Grid & Glows (Standard rgba fallback for browser compatibility) */
+  --color-grid-line: rgba(245, 244, 244, 0.025);
+  --color-radial-glow-1: rgba(217, 31, 4, 0.035);
+  --color-radial-glow-2: rgba(249, 134, 68, 0.025);
+  
+  /* Typography families */
+  --font-display: 'Sora', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-body: 'Manrope', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  
+  /* Letter Spacing (Tracking) */
+  --ls-display: -0.04em;
+  --ls-heading: -0.02em;
+  --ls-body: -0.005em;
+  --ls-caps: 0.18em;
   
   /* Font weights */
   --fw-regular: 400;
@@ -25,17 +36,23 @@
   --fw-bold: 700;
   --fw-extrabold: 800;
 
-  /* Spacing Scale (8px base) */
-  --space-3xs: 0.25rem; /* 4px */
-  --space-2xs: 0.5rem;  /* 8px */
-  --space-xs: 0.75rem;  /* 12px */
-  --space-sm: 1rem;     /* 16px */
-  --space-md: 1.5rem;   /* 24px */
-  --space-lg: 2rem;     /* 32px */
-  --space-xl: 3rem;     /* 48px */
-  --space-2xl: 4rem;    /* 64px */
-  --space-3xl: 6rem;    /* 96px */
-  --space-4xl: 8rem;    /* 128px */
+  /* Typographic Golden Ratio Scale (Base 16px multiplied by 1.618 recursively) */
+  --font-size-base: 1rem;            /* 16px - standard body */
+  --font-size-h3: 1.618rem;          /* ~26px - grid headers, subtitles */
+  --font-size-h2: 2.618rem;          /* ~42px - section titles */
+  --font-size-h1: 4.236rem;          /* ~68px - main headers */
+  --font-size-display: 6.854rem;     /* ~110px - massive displays */
+
+  /* Spacing Scale - Fibonacci Sequence (Base 8px) */
+  --space-3xs: 5px;   /* ~5px */
+  --space-2xs: 8px;   /* 8px (Fibonacci F6) */
+  --space-xs: 13px;   /* 13px (Fibonacci F7) */
+  --space-sm: 21px;   /* 21px (Fibonacci F8) */
+  --space-md: 34px;   /* 34px (Fibonacci F9) */
+  --space-lg: 55px;   /* 55px (Fibonacci F10) */
+  --space-xl: 89px;   /* 89px (Fibonacci F11) */
+  --space-2xl: 144px; /* 144px (Fibonacci F12) */
+  --space-3xl: 233px; /* 233px (Fibonacci F13) */
 
   /* Border Radii */
   --radius-sm: 4px;
