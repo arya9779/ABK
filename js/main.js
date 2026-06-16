@@ -93,7 +93,7 @@ document.addEventListener('DOMContentLoaded', () => {
     handleParallax(); // Initial positioning
   }
 
-  // 6. Immersive Canvas Background Animation (Self-Running Golden Spiral / Fibonacci Spiral)
+  // 6. Immersive Canvas Background Animation (Self-Running 3D Conical Fibonacci Spiral)
   const canvas = document.getElementById('heroCanvas');
   const ctx = canvas ? canvas.getContext('2d') : null;
   if (canvas && ctx) {
@@ -132,13 +132,14 @@ document.addEventListener('DOMContentLoaded', () => {
     class SpiralParticle {
       constructor() {
         this.reset();
-        this.theta = Math.random() * 18 - 6; // wider initial distribution
+        // Distribute theta widely across depth cone on startup
+        this.theta = Math.random() * 22 - 6;
       }
       
       reset() {
-        this.theta = -6; // start at the center spiral eye
-        this.speed = 0.003 + Math.random() * 0.006; // slower speed for premium elegance
-        this.size = Math.random() * 2.0 + 1.2; // slightly larger for visibility
+        this.theta = -6; // start deep at the apex center eye
+        this.speed = 0.002 + Math.random() * 0.005; // slower speed for premium elegance
+        this.size = Math.random() * 2.0 + 1.2; // base size
         this.alpha = 0;
         this.colorIndex = Math.floor(Math.random() * 2);
       }
@@ -146,44 +147,62 @@ document.addEventListener('DOMContentLoaded', () => {
       update() {
         this.theta += this.speed;
         
-        // Pulse base scale gently over time like deep breathing
+        // Calculate 2D radius along standard spiral
         const pulse = 1 + 0.04 * Math.sin(time * 0.004);
-        const baseScale = Math.min(window.innerWidth, window.innerHeight) * 0.045 * pulse * bloom;
+        const baseScale = Math.min(window.innerWidth, window.innerHeight) * 0.08 * pulse * bloom;
         this.r = baseScale * Math.pow(Math.E, b * this.theta);
         
-        // calculate coordinates with a slow rotation
-        const rot = time * 0.00012;
-        this.x = cx + this.r * Math.cos(this.theta + rot);
-        this.y = cy + this.r * Math.sin(this.theta + rot);
+        // Project in 3D: Map theta directly to z depth (from z = 800 down to z = -150)
+        const maxTheta = 16;
+        this.z = (maxTheta - this.theta) * 60;
         
-        // fade logic
-        const maxR = Math.max(window.innerWidth, window.innerHeight) * 0.75;
-        if (this.r < 10) {
-          this.alpha = 0;
-        } else if (this.r < 80) {
-          this.alpha = (this.r - 10) / 70; // fade in
-        } else if (this.r > maxR) {
+        const focalLength = 300;
+        const scale = focalLength / Math.max(1, focalLength + this.z);
+        
+        // Slow rotation around depth axis
+        const rot = time * 0.00015;
+        const projectedR = this.r * scale;
+        
+        this.x = cx + projectedR * Math.cos(this.theta + rot);
+        this.y = cy + projectedR * Math.sin(this.theta + rot);
+        this.projectedSize = this.size * scale;
+        
+        // Fade logic based on 3D depth and screen boundaries
+        const maxR = Math.max(window.innerWidth, window.innerHeight) * 0.8;
+        if (this.z < -focalLength + 50) {
+          // Passed camera plane, recycle
+          this.reset();
+        } else if (projectedR > maxR) {
           this.reset();
         } else {
-          this.alpha = 1 - (this.r / maxR); // fade out at edges
+          // Fade in at the apex (far), full brightness in middle, fade out as it approaches screen camera plane
+          if (this.z > 600) {
+            this.alpha = (800 - this.z) / 200; // fade in from depth
+          } else if (this.z < 100) {
+            this.alpha = Math.max(0, (this.z + 100) / 200); // fade out near screen
+          } else {
+            this.alpha = 1.0;
+          }
+          // Softly clip at viewport boundaries
+          this.alpha *= (1 - (projectedR / maxR));
         }
       }
       
       draw() {
         if (this.alpha <= 0) return;
         
-        // High-performance double-circle glow technique (WebKit/Chromium compatible)
-        // Outer soft glow (3x particle size, low opacity)
+        // Double-circle glow projection
+        // Outer soft glow (3x projected size, low opacity)
         ctx.beginPath();
-        ctx.arc(this.x, this.y, this.size * 3, 0, Math.PI * 2);
+        ctx.arc(this.x, this.y, this.projectedSize * 3, 0, Math.PI * 2);
         ctx.fillStyle = this.colorIndex === 0 
           ? `rgba(217, 31, 4, ${this.alpha * 0.18})` 
           : `rgba(249, 134, 68, ${this.alpha * 0.18})`;
         ctx.fill();
         
-        // Inner intense core (normal size, high opacity)
+        // Inner intense core (projected size, high opacity)
         ctx.beginPath();
-        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.arc(this.x, this.y, this.projectedSize, 0, Math.PI * 2);
         ctx.fillStyle = this.colorIndex === 0 
           ? `rgba(217, 31, 4, ${this.alpha * 0.85})` 
           : `rgba(249, 134, 68, ${this.alpha * 0.85})`;
@@ -200,17 +219,18 @@ document.addEventListener('DOMContentLoaded', () => {
       ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
       time += 1;
       
-      // Interpolate the entry bloom to 100% size for an immersive entry feel
       if (bloom < 1.0) {
         bloom += (1.0 - bloom) * 0.02;
       }
       
-      // 1. Draw continuous mathematical Golden Spiral curve lines (shell grids)
+      // 1. Draw continuous 3D projected Golden Spiral curves (Fibonacci blueprint cage)
       const pulse = 1 + 0.04 * Math.sin(time * 0.004);
-      const baseScale = Math.min(window.innerWidth, window.innerHeight) * 0.045 * pulse * bloom;
-      const rot = time * 0.00012;
+      const baseScale = Math.min(window.innerWidth, window.innerHeight) * 0.08 * pulse * bloom;
+      const rot = time * 0.00015;
+      const focalLength = 300;
+      const maxTheta = 16;
       
-      // Draw 4 nested spirals offset by 90 degrees (Fibonacci shell grid structure)
+      // Draw 4 nested spirals offset by 90 degrees in 3D
       for (let s = 0; s < 4; s++) {
         const offsetAngle = s * (Math.PI / 2);
         ctx.beginPath();
@@ -218,10 +238,14 @@ document.addEventListener('DOMContentLoaded', () => {
         
         for (let theta = -8; theta < 18; theta += 0.08) {
           const r = baseScale * Math.pow(Math.E, b * theta);
-          if (r > Math.max(window.innerWidth, window.innerHeight) * 0.85) break;
+          const z = (maxTheta - theta) * 60;
+          const scale = focalLength / Math.max(1, focalLength + z);
           
-          const x = cx + r * Math.cos(theta + offsetAngle + rot);
-          const y = cy + r * Math.sin(theta + offsetAngle + rot);
+          const projectedR = r * scale;
+          if (projectedR > Math.max(window.innerWidth, window.innerHeight) * 0.85) break;
+          
+          const x = cx + projectedR * Math.cos(theta + offsetAngle + rot);
+          const y = cy + projectedR * Math.sin(theta + offsetAngle + rot);
           
           if (first) {
             ctx.moveTo(x, y);
@@ -231,14 +255,14 @@ document.addEventListener('DOMContentLoaded', () => {
           }
         }
         
-        // Glow effect stroke (wider, lower opacity)
+        // 3D Glow effect stroke
         ctx.strokeStyle = s % 2 === 0 
           ? `rgba(217, 31, 4, ${0.05 * bloom})` 
           : `rgba(249, 134, 68, ${0.03 * bloom})`;
         ctx.lineWidth = 3.0;
         ctx.stroke();
 
-        // Core line stroke (thinner, higher opacity)
+        // 3D Core line stroke
         ctx.strokeStyle = s % 2 === 0 
           ? `rgba(217, 31, 4, ${0.16 * bloom})` 
           : `rgba(249, 134, 68, ${0.1 * bloom})`;
@@ -246,12 +270,12 @@ document.addEventListener('DOMContentLoaded', () => {
         ctx.stroke();
       }
       
-      // 2. Draw and update particles flowing along the spiral
+      // 2. Update and draw particles
       particles.forEach((p, idx) => {
         p.update();
         p.draw();
         
-        // 3. Connect particles that are close
+        // 3. Connect close particles if they are in similar 3D depth planes
         for (let j = idx + 1; j < particles.length; j++) {
           const p2 = particles[j];
           if (p.alpha <= 0 || p2.alpha <= 0) continue;
@@ -260,7 +284,10 @@ document.addEventListener('DOMContentLoaded', () => {
           const maxDist = 95;
           
           if (dist < maxDist) {
-            const alpha = (1 - dist / maxDist) * 0.16 * Math.min(p.alpha, p2.alpha);
+            const depthDiff = Math.abs(p.z - p2.z);
+            if (depthDiff > 120) continue; // prevent cross-depth connections
+            
+            const alpha = (1 - dist / maxDist) * (1 - depthDiff / 120) * 0.16 * Math.min(p.alpha, p2.alpha);
             ctx.beginPath();
             ctx.moveTo(p.x, p.y);
             ctx.lineTo(p2.x, p2.y);
